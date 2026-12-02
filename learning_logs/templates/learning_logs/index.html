@@ -1,4 +1,28 @@
 {% extends "learning_logs/base.html" %}
+
+{% block page_header %}
+  <h1>Отслеживайте свой прогресс в обучении</h1>
+{% endblock page_header %}
+
 {% block content %}
-    <p>Learning Log helps you!</p>
+  <div class="card">
+    <p style="font-size: 1.1rem; color: var(--text-muted); margin-bottom: 20px;">
+      Создавайте свой журнал обучения и ведите список тем, которые вы изучаете.
+      Каждый раз, когда вы узнаёте что-то новое, делайте краткую запись с главными мыслями.
+    </p>
+
+    <div style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center;">
+      <a class="btn btn-yellow" href="{% url 'users:register' %}">Создать аккаунт</a>
+      <a class="btn btn-green" href="{% url 'learning_logs:topics' %}">Темы</a>
+
+      {% if user.is_authenticated %}
+        <form action="{% url 'users:logout' %}" method="post" style="display: inline; margin: 0;">
+          {% csrf_token %}
+          <button type="submit" class="btn btn-outline">Выйти</button>
+        </form>
+      {% else %}
+        <a class="btn btn-outline" href="{% url 'users:login' %}">Войти</a>
+      {% endif %}
+    </div>
+  </div>
 {% endblock content %}

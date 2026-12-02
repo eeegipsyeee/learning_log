@@ -1,0 +1,21 @@
+{% extends "learning_logs/base.html" %}
+
+{% block page_header %}
+  <h1>Вход в аккаунт</h1>
+{% endblock page_header %}
+
+{% block content %}
+  <div class="card">
+    <form action="{% url 'users:login' %}" method="post">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button name="submit" class="btn btn-green">Войти</button>
+      <input type="hidden" name="next" value="{% url 'learning_logs:index' %}" />
+    </form>
+
+    <p style="margin-top: 16px; color: var(--text-muted);">
+      Ещё нет аккаунта? <a class="link-accent" href="{% url 'users:register' %}">Зарегистрироваться</a>
+    </p>
+  </div>
+{% endblock content %}
+

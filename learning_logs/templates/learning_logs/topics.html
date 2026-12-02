@@ -1,14 +1,20 @@
 {% extends "learning_logs/base.html" %}
+
+{% block page_header %}
+  <h1>Темы</h1>
+  <a class="btn btn-green" href="{% url 'learning_logs:new_topic' %}">+ Добавить тему</a>
+{% endblock page_header %}
+
 {% block content %}
-  <p>Topics</p>
-  <ul>
+  <ul class="topic-list">
     {% for topic in topics %}
-      <li><a href="{% url 'learning_logs:topic' topic.id %}">{{ topic }}</a></li>
+      <li class="topic-item">
+        <a href="{% url 'learning_logs:topic' topic.id %}">{{ topic }}</a>
+      </li>
     {% empty %}
-      <li>No topics have been added yet.</li>
+      <li class="card" style="color: var(--text-muted);">
+        Темы пока не добавлены. Нажмите «+ Добавить тему», чтобы создать первую.
+      </li>
     {% endfor %}
   </ul>
-  <a href="{% url 'learning_logs:new_topic' %}">Add a new topic:</a>
 {% endblock content %}
-
-
